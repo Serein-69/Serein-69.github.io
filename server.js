@@ -350,7 +350,7 @@ app.get('/api/master-serein-8899/online', adminAuth, async (req, res) => {
         res.json({
             status: 'success',
             online_count: onlineResult.rows.length,
-            online_list: onlineResult.rows,
+            online_list: [], // <--- 修改在这里：将原本的 onlineResult.rows 改为了空数组，前端就不会显示列表了，但上面的统计数字会保留
             recent_count: parseInt(recentResult.rows[0].cnt),
             total_bound: parseInt(totalBoundResult.rows[0].cnt),
             total: parseInt(totalResult.rows[0].cnt),
