@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>卡密管理后台</title>
+<title>Deskrawl · 授权中控</title>
 <script type="text/javascript">
 if(location.protocol==='file:')location.replace('https://serein-69githubio-production.up.railway.app/master-control-serein-8899')
 </script>
@@ -36,48 +36,24 @@ th { color: #94a3b8; }
 .badge-assistant { background: #065f46; color: #6ee7b7; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 700; }
 .badge-violence { background: #7f1d1d; color: #fca5a5; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 700; }
 .badge-trial { background: #7c3aed; color: #c4b5fd; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: 700; margin-left: 4px; }
-nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}nav button{background:#111827;border:1px solid #374151;color:#aebed2;padding:10px 23px;margin:0}nav button.active{border-color:#38bdf8;background:#103552;color:#7dd3fc} .panel{overflow:auto}td,th{white-space:nowrap}tbody tr:hover{background:#182339}td button{font-size:11px;padding:4px 8px}pre{white-space:pre-wrap;color:#7dd3fc;max-height:120px;overflow:auto}pre:empty{display:none}#log{overflow-wrap:anywhere}.stat-card{flex:1;margin:0;min-width:130px;line-height:24px}.stat-value{margin:0;font-size:19px}@media(max-width:700px){body{padding:10px}.panel{padding:12px}nav button{padding:8px}input{max-width:100%}}[hidden],.single #list tr td:nth-child(3),.single #onlineList tr td:nth-child(2),.single #unauthList tr td:nth-child(2),.single th.module{display:none!important}</style><meta name="viewport" content="width=device-width,initial-scale=1">
+nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}nav button{background:#111827;border:1px solid #374151;color:#aebed2;padding:10px 23px;margin:0}nav button.active{border-color:#38bdf8;background:#103552;color:#7dd3fc} .panel{overflow:auto}td,th{white-space:nowrap}tbody tr:hover{background:#182339}td button{font-size:11px;padding:4px 8px}pre{white-space:pre-wrap;color:#7dd3fc;max-height:120px;overflow:auto}pre:empty{display:none}#log{overflow-wrap:anywhere}.stat-card{flex:1;margin:0;min-width:130px;line-height:24px}.stat-value{margin:0;font-size:19px}@media(max-width:700px){body{padding:10px}.panel{padding:12px}nav button{padding:8px}input{max-width:100%}}[hidden],.single #list tr td:nth-child(3),.single th.module{display:none!important}
+body{background:radial-gradient(ellipse at 80% 0,#10283a,transparent 55%),#090e18;min-height:100vh;padding:clamp(14px,4vw,60px);font-family:system-ui,'Microsoft YaHei',sans-serif}
+.wrap{max-width:1160px}header,.line,summary{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header{margin-bottom:32px}h1{color:#ecf6ff;margin:0;font-size:21px}h1 b{color:#56d8ff;margin-right:12px}small,#sync{color:#9bafc8;font-size:13px}.line button,header button,summary{cursor:pointer}button{border-radius:7px}header button{margin:0;background:#1d354b}
+#board>.panel,.metrics{border:1px solid #26384d;border-radius:18px;background:#101a2a;padding:clamp(16px,3vw,32px)}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:18px;background:linear-gradient(112deg,#10283b,#101b2a)}.metrics div+div{border-left:1px solid #314358;padding-left:8%}strong{display:block;font:600 clamp(36px,5vw,58px)/1.3 system-ui;font-variant-numeric:tabular-nums;color:#69e5bf}summary{list-style:none}summary strong{font-size:34px;color:#eef6ff}summary span{color:#69ccff;font-size:14px}summary span:after{content:' ＋'}details[open] summary span:after{content:' －'}nav{margin-top:24px}h2{font-size:17px;margin:0}#onlineList{margin-top:20px}.appRow{display:grid;grid-template-columns:minmax(145px,1fr) 2fr 60px;align-items:center;gap:15px;padding:16px 0;border-top:1px solid #223046;font-size:15px}.appRow b{text-align:right;color:#69e5bf}.meter{height:6px;background:#213048;border-radius:8px}.meter i{background:linear-gradient(90deg,#369dfe,#69e5bf);height:100%;display:block;border-radius:8px}#log{margin:12px 0}#login{margin:10vh auto;max-width:390px;padding:30px}#login input{width:100%;margin:20px 0}#login button{width:100%}#log:empty{display:none}@media(max-width:560px){.appRow{gap:6px;font-size:13px}.metrics{font-size:14px}small{font-size:11px}.panel .panel{padding:8px}}
+</style><meta name="viewport" content="width=device-width,initial-scale=1">
 </head>
 <body>
 <div class="wrap">
-<h1>Deskrawl 卡密管理后台</h1><nav id="tabs"></nav>
-
-<div class="panel">
-    <div class="row">
-        <input type="password" id="pwd" placeholder="管理员密码" autocomplete="current-password" style="width: 220px;">
-        <button onclick="savePwd()">保存密码</button><button class="gray" onclick="logout()">退出</button>
-        <button onclick="loadList()" class="green">刷新列表</button>
-        <button onclick="loadOnline()" class="green">刷新在线</button>
+<header><h1><b>Deskrawl</b>授权中控</h1><div class="line" id="tools" hidden><span id="sync"></span><button onclick="loadOnline()">刷新</button><button onclick="logout()">退出</button></div></header>
+<form class="panel" id="login" onsubmit="event.preventDefault();savePwd()"><h2>管理员登录</h2><input type="password" id="pwd" placeholder="管理员密码" autocomplete="current-password" required><button>进入中控</button></form>
+<div id="log" role="status"></div>
+<main id="board" hidden>
+<div class="metrics"><div>总在线人数（估算）<strong id="onlineCount">—</strong><small>近 90 秒内验证或心跳成功，按机器码去重</small></div><div>持续在线人数<strong id="continuousCount">—</strong><small>连续上报满 5 分钟，每次间隔不足 90 秒</small></div></div>
+<details class="panel" id="cards"><summary><div>总卡密<strong id="totalCount">—</strong></div><span>管理卡密</span></summary>
+<nav id="tabs"></nav><div class="row"><button onclick="loadList()">刷新卡密</button>
         <button onclick="cleanupExpired()" class="orange">清理过期卡密</button>
         <button onclick="exportCSV()" class="purple">导出 CSV</button>
     </div>
-    <div id="log">等待操作...</div>
-</div>
-
-<div class="panel">
-    <h3>实时在线统计</h3>
-    <div class="row">
-        <div class="stat-card"><div class="stat-label">总在线</div><div><span id="onlineCount" class="online-num">0</span> <span class="stat-label">人</span></div></div>
-        <div class="stat-card"><div class="stat-label">助手在线</div><div class="stat-value" style="color:#6ee7b7;" id="onlineAssistant">0</div></div>
-        <div class="stat-card"><div class="stat-label">暴力在线</div><div class="stat-value" style="color:#fca5a5;" id="onlineViolence">0</div></div>
-        <div class="stat-card"><div class="stat-label">1小时内活跃</div><div class="stat-value" id="recentCount">0</div></div>
-        <div class="stat-card"><div class="stat-label">总卡密</div><div class="stat-value" id="totalCount">0</div></div>
-        <div class="stat-card"><div class="stat-label">助手卡 / 暴力卡</div><div class="stat-value"><span style="color:#6ee7b7;" id="totalAssistant">0</span> / <span style="color:#fca5a5;" id="totalViolence">0</span></div></div>
-    </div>
-
-    <h4>在线客户端</h4>
-    <table>
-        <thead><tr><th>软件</th><th class="module">模块</th><th>卡密</th><th>机器码</th><th>备注</th><th>最后在线</th></tr></thead>
-        <tbody id="onlineList"></tbody>
-    </table>
-
-    <h4>未授权尝试（最近 1 小时）</h4>
-    <table>
-        <thead><tr><th>软件</th><th class="module">模块</th><th>机器码</th><th>尝试的卡密</th><th>原因</th><th>时间</th></tr></thead>
-        <tbody id="unauthList"></tbody>
-    </table>
-</div>
-
 <div class="panel">
     <h3>批量生成卡密</h3><div class="row">软件：<select id="gen"><option value="">请选择软件</option></select><button onclick="copyApi()">复制此软件接口</button></div><pre id="api"></pre><pre id="keys"></pre>
     <div class="row">
@@ -137,7 +113,9 @@ nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}nav button{background
     </table>
     <div id="stat" class="stat" style="margin-top:10px;"></div>
 </div>
-
+</details>
+<section class="panel"><div class="line"><h2>在线客户端</h2><small>按软件统计 · 仅启动时验证的客户端会在 90 秒后移出</small></div><div id="onlineList"></div></section>
+</main>
 </div>
 
 <script>
@@ -146,7 +124,7 @@ window.onunhandledrejection=e=>msg(e.reason.message)
 let verifiedPwd=''
 async function request(path,body){
  const pwd=v('pwd').trim()
- if(!pwd)throw Error('请输入管理员密码并点击保存密码')
+ if(!pwd)throw Error('请输入管理员密码并登录')
  if(/[^\x20-\x7e]/.test(pwd))throw Error('密码含非英文字符或控制符，请核对输入法和 Railway 的 ADMIN_PASSWORD（使用英文、数字或半角符号）')
  const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),20000)
  let r,d
@@ -156,7 +134,7 @@ async function request(path,body){
  }catch(e){throw Error(controller.signal.aborted?'请求超时，请检查网络和 Railway 服务':'无法连接后台，请检查网络和访问地址')}
  finally{clearTimeout(timeout)}
  if(r.status===401){
-  if(pwd===v('pwd').trim()){verifiedPwd='';try{sessionStorage.removeItem('adminPwd')}catch{}}
+  if(pwd===v('pwd').trim()){verifiedPwd='';$('board').hidden=$('tools').hidden=true;$('login').hidden=false;try{sessionStorage.removeItem('adminPwd')}catch{}}
   throw Error('管理员认证失败（401），请核对 Railway 应用服务的 ADMIN_PASSWORD')
  }
  if(!r.ok)throw Error(`后台请求失败（HTTP ${r.status}），请检查 Railway 服务日志`)
@@ -164,10 +142,10 @@ async function request(path,body){
  if(d.status!=='success')throw Error(d.message||'请求失败')
  return d
 }
-async function copyApi(){const p=v('gen'),m=v('genModule');if(!p)return alert('请选择软件');const base=location.origin+'/api/license/'+p;const s=`${products[p]} 改用 ${base}/bind 和 ${base}/verify，沿用原机器码，激活传卡密和机器码，验证传机器码。${p==='pohuaishen'?'两次都传 module='+m+'。':''}`; $('api').textContent=s;if(navigator.clipboard){await navigator.clipboard.writeText(s);msg('已复制')}}
+async function copyApi(){const k=v('gen');if(!k)return alert('请选择软件');const base=location.origin+'/api/license/'+k;const text=`${products[k]}：POST ${base}/bind（code、machineId）；POST ${base}/verify 和 ${base}/heartbeat（machineId，可选 code）。${k==='pohuaishen'?'三者都传 module='+v('genModule')+'。':''}JSON 请求，授权后每 30 秒心跳，返回 onlineCount，90 秒超时。仅查询 GET ${base}/online。`;$('api').textContent=text;if(navigator.clipboard)await navigator.clipboard.writeText(text)}
 function fields(x){const perm=x.duration_days>=99999;return [products[x.product]||'未归类',label(x),x.code,perm?'永久':x.duration_hours?x.duration_hours+'h':x.duration_days+'天',x.machine_id||'未绑定',perm?'永久':date(x.expire_time)||'未激活',x.remark||'']}
 function csv(){const quote=x=>'"'+String(x).replace(/^[\s]*[=+@-]/,"'$&").replaceAll('"','""')+'"';const rows=[['软件','版本','卡密','时长','机器码','到期','备注','绑定时间','创建时间','冻结'],...data.map(x=>[...fields(x),date(x.bind_time),date(x.created_time),x.is_banned])];const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+rows.map(r=>(p&&p!=='pohuaishen'?r.filter((_,i)=>i!==1):r).map(quote).join(',')).join('\r\n')],{type:'text/csv'}));a.download='deskrawl.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
-const products={pohuaishen:'破坏神',qa:'QA助手',mini:'迷你传奇'}, tabs={'':'全部软件',...products}
+const products={pohuaishen:'破坏神',qa:'QA助手',mini:'迷你传奇',dungekononline:'DungekonOnline'}, tabs={'':'全部软件',...products}
 let p='',data=[],seq=0,live=0,timer
 for(const [k,n] of Object.entries(tabs)){
  const b=document.createElement('button');b.textContent=n;b.onclick=()=>{location.hash=k||'all'};b.value=k;$('tabs').append(b)
@@ -175,7 +153,6 @@ for(const [k,n] of Object.entries(tabs)){
 }
 function setVersionUI(){
  const show=p==='pohuaishen',gen=v('gen')==='pohuaishen'
- for(const id of ['onlineAssistant','onlineViolence','totalAssistant'])$(id).closest('.stat-card').hidden=!show
  $('filterModule').hidden=!show
  for(const id of ['moduleLabel','genModule'])$(id).hidden=!gen
  if(!gen)$('genModule').value='assistant'
@@ -187,30 +164,33 @@ function switchTab(){
  $('gen').value=products[p]?p:'';$('gen').disabled=!!p;setVersionUI()
  $('target').value='';$('genRemark').value='';$('genCount').value=1;$('genModule').value='assistant';$('genDuration').value='30'
  $('api').textContent=$('keys').textContent='';$('searchInput').value=$('filterModule').value=''
- ++seq;++live;render([]);stats({});msg('请输入管理员密码，点击保存密码或按回车');if(v('pwd').trim())savePwd()
+ ++seq;render([]);if(verifiedPwd&&$('cards').open)loadList()
 }
 let attempt=0
 async function savePwd(){
- const id=++attempt,pwd=v('pwd').trim()
- if(!pwd)return msg('请输入管理员密码')
- $('pwd').value=pwd;verifiedPwd='';msg('正在验证并加载卡密…');render([]);stats({})
- try{sessionStorage.removeItem('adminPwd')}catch{}
- try{
-  await loadList()
-  if(id!==attempt||pwd!==v('pwd').trim())return
-  verifiedPwd=pwd
-  try{sessionStorage.setItem('adminPwd',pwd)}catch{}
-  msg(`验证成功，已加载 ${data.length} 条卡密`)
-  await loadOnline()
- }catch(e){if(id===attempt)msg((verifiedPwd?'在线统计加载失败：':'')+e.message)}
+ const id=++attempt,pwd=v('pwd').trim();msg('正在连接…')
+ const d=await request('online');if(id!==attempt)return
+ verifiedPwd=pwd;try{sessionStorage.setItem('adminPwd',pwd)}catch{}
+ $('login').hidden=true;$('tools').hidden=$('board').hidden=false;$('log').textContent='';stats(d);switchTab()
 }
 function logout(){try{sessionStorage.removeItem('adminPwd');localStorage.removeItem('deskrawl_admin_pwd')}catch{}$('pwd').value='';location.reload()}
 function table(id,rows,empty){const tb=$(id);tb.replaceChildren();if(!rows.length){const c=tb.insertRow().insertCell();c.colSpan=tb.closest('table').tHead.rows[0].cells.length;c.style='text-align:center;color:#64748b';c.textContent=empty}
  for(const values of rows){const r=tb.insertRow();for(const value of values){const c=r.insertCell();if(value instanceof Node)c.append(value);else c.textContent=value||'-'}const m=r.cells[id==='list'?2:1];if(m.textContent!=='-')m.className=m.textContent==='助手版'?'badge-assistant':'badge-violence';r.cells[id==='list'?3:2].className='code-cell'}}
-function stats(d){for(const key of ['online_count','online_assistant','online_violence','recent_count','total','total_assistant','total_violence'])$(key==='total'?'totalCount':key.replace(/_(.)/g,(_,c)=>c.toUpperCase())).textContent=d[key]||0
- table('onlineList',(d.online_list||[]).map(x=>[products[x.product]||'未归类',label(x),x.code,x.machine_id,x.remark,date(x.last_verify_time)]),'暂无在线客户端')
- table('unauthList',(d.unauthorized_list||[]).map(x=>[products[x.product]||'未归类',label(x),x.machine_id,x.code,({not_found:'卡密不存在',expired:'已过期',banned:'已冻结'})[x.reason]||x.reason,date(x.attempt_time)]),'最近 1 小时无未授权尝试')}
-async function loadOnline(){const id=++live,d=await request('online?product='+p);if(id===live)stats(d)}
+function stats(d){
+ $('totalCount').textContent=d.total;$('onlineCount').textContent=d.online_count;$('continuousCount').textContent=d.continuous_count
+ $('sync').textContent='更新于 '+new Date().toLocaleTimeString()+' · 每 5 秒'
+ const list=$('onlineList');list.replaceChildren()
+ for(const [key,n] of Object.entries(d.byProduct).sort((a,b)=>b[1]-a[1])){
+  if(!n)continue
+  const row=document.createElement('div');row.className='appRow'
+  row.innerHTML='<span></span><div class="meter"><i></i></div><b></b>'
+  row.firstChild.textContent=products[key]||key;row.lastChild.textContent=n+' 人';row.querySelector('i').style.width=100*n/d.online_count+'%';list.append(row)
+ }
+ if(!list.childElementCount)list.textContent='暂无在线客户端'
+}
+let busy=false
+async function loadOnline(){if(!verifiedPwd||busy)return;busy=true
+ try{const d=await request('online');if(verifiedPwd)stats(d)}catch(e){$('sync').textContent='连接中断';$('onlineCount').textContent=$('continuousCount').textContent='—';$('onlineList').textContent='等待重新连接';if(!verifiedPwd)msg(e.message)}finally{busy=false}}
 function render(arr){data=arr;table('list',arr.map(x=>{
  const cb=document.createElement('input');cb.type='checkbox';cb.value=x.code;cb.onchange=update
  const actions=document.createElement('span');function add(label,action,color,extra){const b=document.createElement('button');b.textContent=label;b.className=color;b.onclick=()=>change(action,label,extra,[x.code]);actions.append(b)}
@@ -234,11 +214,9 @@ function batchUnbind(){return change('batch-unbind','解绑并保留到期时间
 function cleanupExpired(){return change('cleanup','清理已绑定且过期超过30天的卡密',{product:p},[])}
 function exportCSV(){if(data.length)csv();else msg('暂无可导出的卡密')}
 async function genCodes(){const tab=p,product=v('gen');if(!product)return msg('请选择软件');const d=await request('generate',{product,module:product==='pohuaishen'?v('genModule'):undefined,count:v('genCount'),duration:v('genDuration'),remark:v('genRemark')});if(tab!==p)return;$('keys').textContent=d.generated.join('\n');await Promise.all([clearFilters(),loadOnline()])}
-$('pwd').title='保存密码仅在当前标签页有效'
 try{$('pwd').value=sessionStorage.getItem('adminPwd')||''}catch{}
-$('pwd').oninput=()=>{++attempt;++seq;++live;verifiedPwd='';msg('点击保存密码或按回车验证')}
-$('pwd').onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)savePwd()}
+$('pwd').oninput=()=>++attempt
+$('cards').ontoggle=()=>{if($('cards').open&&verifiedPwd)loadList()}
 $('gen').onchange=$('genModule').onchange=()=>{setVersionUI();$('api').textContent=''}
-window.onhashchange=switchTab;switchTab();setInterval(()=>{if(verifiedPwd&&verifiedPwd===v('pwd').trim())loadOnline()},30000)
-
+window.onhashchange=switchTab;if(v('pwd'))savePwd();setInterval(()=>{if(!document.hidden)loadOnline()},5000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadOnline()})
 </script></body></html>
