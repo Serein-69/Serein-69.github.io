@@ -9,7 +9,7 @@
 [hidden]{display:none!important}
 </style></head><body>
 <aside><h1>卡密授权中控</h1><small>软件分类</small><nav id="products" aria-label="软件分类"></nav></aside>
-<main><header><div><small id="sectionLabel">管理概览</small><h2 id="heading">总界面</h2></div><div id="overviewActions" class="row"><button onclick="loadList();loadOnline()">刷新</button><button class="primary" onclick="openGen()">生成卡密</button></div></header>
+<main><header id="adminHeader"><div><small id="sectionLabel">卡密管理</small><h2 id="heading">总界面</h2></div><div id="overviewActions" class="row"><button onclick="loadList();loadOnline()">刷新</button><button class="primary" onclick="openGen()">生成卡密</button></div></header>
 <div id="log" role="status">请先输入管理员密码</div>
 <div id="adminAccess" class="row"><input id="pwd" type="password" placeholder="管理员密码" onkeydown="if(event.key==='Enter'){loadList();loadOnline()}"><button onclick="loadList();loadOnline()">加载数据</button><button onclick="savePwd()">保存密码</button></div>
 <section id="overviewMetrics" class="metrics"><article><small>总在线</small><strong id="liveCount" role="status">待同步</strong></article><article><small>卡密总数</small><strong id="count">待同步</strong></article><article><small>已绑定 / 未绑定</small><strong id="bound">待同步</strong></article></section>
@@ -122,8 +122,10 @@ function category(remark){
     return '未分类';
 }
 function selectProduct(name){
-    by('searchInput').value='';
-    by('filterModule').value='';
+    if(name!==activeProduct){
+        by('searchInput').value='';
+        by('filterModule').value='';
+    }
     if(name){
         activeProduct=name;
         if(getPwd()) loadList(); else showProduct(name);
@@ -141,7 +143,6 @@ function updateOverviewMetrics(){
 }
 function showProduct(name){
     activeProduct=name;
-    if(name)by('searchInput').value='';
     const nav=document.getElementById('products');
     nav.replaceChildren();
     for(const key of software){
@@ -156,12 +157,14 @@ function showProduct(name){
     document.getElementById('selAll').checked=false;
     by('heading').textContent=name||'总界面';
     const isOverview=!name;
+    by('adminHeader').hidden=false;
+    by('sectionLabel').hidden=!isOverview;
+    by('heading').hidden=!isOverview;
     by('overviewActions').hidden=!isOverview;
     by('adminAccess').hidden=!isOverview;
     by('overviewMetrics').hidden=!isOverview;
     by('listPanel').hidden=isOverview;
     by('securityPanel').hidden=!isOverview;
-    by('sectionLabel').textContent=isOverview?'管理概览':'卡密管理';
     by('log').hidden=!isOverview;
     if(isOverview) updateOverviewMetrics();
     renderList(isOverview?[]:_lastData);
