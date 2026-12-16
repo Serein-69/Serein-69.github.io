@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>卡密授权中控</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#192740;font:14px/1.6 system-ui,'Microsoft YaHei',sans-serif;display:grid;grid-template-columns:238px minmax(0,1fr)}aside{background:#121f35;color:white;padding:30px 18px;min-height:100vh}h1{font-size:19px;margin:0 0 40px}aside small{color:#99b0cf;padding:12px}nav{margin:12px 0 36px}button,input,select,textarea{font:inherit;border:1px solid #dae1ec;background:white;color:inherit;padding:9px 13px;border-radius:9px;min-width:0;max-width:100%}button{cursor:pointer;font-weight:500;white-space:nowrap}button:hover{filter:brightness(.94)}button:focus-visible,input:focus,select:focus{outline:2px solid #529cf9}nav button{display:flex;align-items:center;width:100%;background:none;border:none;color:#bacbe1;gap:10px;margin:5px 0;padding:12px 10px}nav button[aria-pressed=true],nav button:hover{background:#293d59;color:white}nav b{margin-left:auto;font:13px monospace}aside strong{display:block;font-size:29px;margin:0 12px}main{padding:32px clamp(16px,3vw,56px);min-width:0;max-width:1700px;width:100%;margin:auto auto 0;margin-top:0}header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}h2,h3{margin:0;font-size:26px;letter-spacing:-.5px}h3{font-size:18px}small,#log,.stat,summary,label{color:#687991;font-size:13px}#log{margin:12px 0;overflow-wrap:anywhere}.primary{background:#245eea;border-color:#245eea;color:white}.red{color:#c43648}.orange{color:#a66216}.panel,article,dialog{background:white;border:1px solid #e0e6ef;border-radius:16px;padding:20px;box-shadow:0 3px 9px #122c5405}.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:18px 0}article strong{display:block;font-size:30px;font-variant-numeric:tabular-nums}article:nth-child(2){color:#09846e}article:nth-child(3){color:#245eea}article:nth-child(4){color:#c46329}#searchInput{flex:1;min-width:160px}.scroll{overflow:auto;margin:16px -20px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}td,th{padding:14px 12px;border-bottom:1px solid #edf0f5}th{background:#f6f8fc;font-weight:500;color:#64748b}tr:hover{background:#f8fbff}td:last-child{position:sticky;right:0;background:white;box-shadow:-4px 0 8px #22385a06}td button,#batch button{padding:5px 8px!important;font-size:12px!important;margin-right:3px}.code-cell{font:600 13px monospace;color:#2454b8}.badge-assistant,.badge-violence,.badge-trial{padding:4px 7px;border-radius:6px;background:#e4f7f1;color:#087862}.badge-violence{background:#fff1e3;color:#a14a0c}#batch{margin-top:14px}#batch[hidden]{display:none}details{margin-top:20px;overflow:auto}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}#presence{font-weight:600;color:#087862;white-space:nowrap;margin-right:8px}dialog{width:min(480px,94vw);color:inherit;padding:26px}dialog::backdrop{background:#0b1d3980;backdrop-filter:blur(3px)}dialog label{display:block;margin:13px 0}dialog input,dialog select,textarea{display:block;width:100%;margin-top:4px;color:#182640}dialog .primary{width:100%;margin-top:14px}#issued{height:110px;font-family:monospace}input[type=checkbox]{accent-color:#245eea}#stat{display:none}
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#192740;font:14px/1.6 system-ui,'Microsoft YaHei',sans-serif;display:grid;grid-template-columns:238px minmax(0,1fr)}aside{background:#121f35;color:white;padding:30px 18px;min-height:100vh}h1{font-size:19px;margin:0 0 40px}aside small{color:#99b0cf;padding:12px}nav{margin:12px 0 36px}button,input,select,textarea{font:inherit;border:1px solid #dae1ec;background:white;color:inherit;padding:9px 13px;border-radius:9px;min-width:0;max-width:100%}button{cursor:pointer;font-weight:500;white-space:nowrap}button:hover{filter:brightness(.94)}button:focus-visible,input:focus,select:focus{outline:2px solid #529cf9}nav button{display:flex;align-items:center;width:100%;background:none;border:none;color:#bacbe1;gap:10px;margin:5px 0;padding:12px 10px}nav button[aria-pressed=true],nav button:hover{background:#293d59;color:white}nav b{margin-left:auto;font:13px monospace}aside strong{display:block;font-size:29px;margin:0 12px}main{padding:32px clamp(16px,3vw,56px);min-width:0;max-width:1700px;width:100%;margin:auto auto 0;margin-top:0}header,.row,footer{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,footer{justify-content:space-between}h2,h3{margin:0;font-size:26px;letter-spacing:-.5px}h3{font-size:18px}small,#log,.stat,summary,label{color:#687991;font-size:13px}#log{margin:12px 0;overflow-wrap:anywhere}.primary{background:#245eea;border-color:#245eea;color:white}.red{color:#c43648}.orange{color:#a66216}.panel,article,dialog{background:white;border:1px solid #e0e6ef;border-radius:16px;padding:20px;box-shadow:0 3px 9px #122c5405}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:18px 0}article strong{display:block;font-size:30px;font-variant-numeric:tabular-nums}article:nth-child(2){color:#09846e}article:nth-child(3){color:#245eea}article:nth-child(4){color:#c46329}#searchInput{flex:1;min-width:160px}.scroll{overflow:auto;margin:16px -20px}table{width:100%;border-collapse:collapse;text-align:left;font-size:13px;white-space:nowrap}td,th{padding:14px 12px;border-bottom:1px solid #edf0f5}th{background:#f6f8fc;font-weight:500;color:#64748b}tr:hover{background:#f8fbff}td:last-child{position:sticky;right:0;background:white;box-shadow:-4px 0 8px #22385a06}td button,#batch button{padding:5px 8px!important;font-size:12px!important;margin-right:3px}.code-cell{font:600 13px monospace;color:#2454b8}.badge-assistant,.badge-violence,.badge-trial{padding:4px 7px;border-radius:6px;background:#e4f7f1;color:#087862}.badge-violence{background:#fff1e3;color:#a14a0c}#batch{margin-top:14px}#batch[hidden]{display:none}details{margin-top:20px;overflow:auto}summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}#presence{font-weight:600;color:#087862;white-space:nowrap;margin-right:8px}dialog{width:min(480px,94vw);color:inherit;padding:26px}dialog::backdrop{background:#0b1d3980;backdrop-filter:blur(3px)}dialog label{display:block;margin:13px 0}dialog input,dialog select,textarea{display:block;width:100%;margin-top:4px;color:#182640}dialog .primary{width:100%;margin-top:14px}#issued{height:110px;font-family:monospace}input[type=checkbox]{accent-color:#245eea}#stat{display:none}
 @media(max-width:960px){body{display:block}aside{min-height:auto;padding:14px}aside small,aside strong{display:none}h1{margin:0}nav{display:flex;overflow:auto;gap:6px;margin:4px 0}nav button{width:auto;flex-shrink:0}main{padding:16px}.metrics{grid-template-columns:1fr 1fr;gap:8px}article{padding:12px}td:last-child{position:static}.panel{padding:14px}.scroll{margin:12px -14px}h2{font-size:22px}}
 [hidden]{display:none!important}
 </style></head><body>
-<aside><h1>卡密授权中控</h1><small>软件分类</small><nav id="products" aria-label="软件分类"></nav><small>卡密总数</small><strong id="totalCount">待同步</strong></aside>
-<main><header><div><small>卡密管理</small><h2 id="heading">总界面</h2></div><div class="row"><button onclick="loadList();loadOnline()">刷新</button><button class="primary" onclick="openGen()">生成卡密</button></div></header>
+<aside><h1>卡密授权中控</h1><small>软件分类</small><nav id="products" aria-label="软件分类"></nav></aside>
+<main><header><div><small id="sectionLabel">管理概览</small><h2 id="heading">总界面</h2></div><div id="overviewActions" class="row"><button onclick="loadList();loadOnline()">刷新</button><button class="primary" onclick="openGen()">生成卡密</button></div></header>
 <div id="log" role="status">请先输入管理员密码</div>
-<div class="row"><input id="pwd" type="password" placeholder="管理员密码" onkeydown="if(event.key==='Enter'){loadList();loadOnline()}"><button onclick="loadList();loadOnline()">加载数据</button><button onclick="savePwd()">保存密码</button></div>
-<section class="metrics"><article><small>当前结果</small><strong id="count">待同步</strong></article><article><small>已绑定</small><strong id="bound">待同步</strong></article><article><small>未绑定</small><strong id="free">待同步</strong></article><article><small>已过期</small><strong id="expired">待同步</strong></article></section>
-<section class="panel"><div class="row"><span id="presence" role="status"><span id="liveCount">在线待同步</span></span>
+<div id="adminAccess" class="row"><input id="pwd" type="password" placeholder="管理员密码" onkeydown="if(event.key==='Enter'){loadList();loadOnline()}"><button onclick="loadList();loadOnline()">加载数据</button><button onclick="savePwd()">保存密码</button></div>
+<section id="overviewMetrics" class="metrics"><article><small>总在线</small><strong id="liveCount" role="status">待同步</strong></article><article><small>卡密总数</small><strong id="count">待同步</strong></article><article><small>已绑定 / 未绑定</small><strong id="bound">待同步</strong></article></section>
+<section id="listPanel" class="panel" hidden><div class="row">
         <input type="text" id="searchInput" placeholder="搜索卡密 备注 机器码" style="width:300px;" oninput="loadList()">
         <select id="filterModule" onchange="loadList()">
             <option value="">全部模块</option>
@@ -38,7 +38,7 @@
         <tbody id="list"></tbody>
     </table></div>
 <footer><small>每次最多显示 1000 条，批量操作和导出仅限当前结果。</small><span id="stat"></span></footer></section>
-<details class="panel"><summary>未授权尝试与过期清理</summary><p><button class="red" onclick="cleanupExpired()">清理全库过期卡密</button></p><small>最近一小时未授权尝试</small>    <table>
+<details id="securityPanel" class="panel"><summary>未授权尝试与过期清理</summary><p><button class="red" onclick="cleanupExpired()">清理全库过期卡密</button></p><small>最近一小时未授权尝试</small>    <table>
         <thead><tr><th>模块</th><th>机器码</th><th>尝试的卡密</th><th>原因</th><th>时间</th></tr></thead>
         <tbody id="unauthList"></tbody>
     </table></details>
@@ -64,7 +64,7 @@ function openGen(){by('genProduct').value=activeProduct==='未分类'?'':activeP
 async function submitGen(){if(!by('genCount').reportValidity())return;by('issue').disabled=true;by('issued').hidden=true;by('feedback').textContent='正在生成';try{await genCodes()}finally{by('issue').disabled=false}}
 function getPwd() { return document.getElementById('pwd').value.trim(); }
 function savePwd() { localStorage.setItem('deskrawl_admin_pwd', getPwd()); log('密码已保存'); }
-function log(msg) { if(by('gen').open)by('feedback').textContent=msg; document.getElementById('log').innerText = msg; }
+function log(msg) { if(by('gen').open)by('feedback').textContent=msg; const status=by('log');status.innerText=msg;status.hidden=Boolean(activeProduct&&(/^(?:已加载 \d+ 条卡密|请先输入管理员密码)$/.test(msg))); }
 function moduleBadge(m) {
     if (m === 'violence') return '<span class="badge-violence">暴力版</span>';
     return '<span class="badge-assistant">助手版</span>';
@@ -91,18 +91,22 @@ function cardState(item,now){
 function refreshPresence(){
     const now=Math.floor((Date.now()+clockOffset)/1000), codes=new Set();
     _lastData.forEach((item,i)=>{
-        const cell=by('list').rows[i].cells[4];
         const state=synced?cardState(item,now):'待同步';
         if(state==='在线')codes.add(item.code);
-        cell.style.color=state==='在线'?'#09846e':'#687991';
-        const ts=Number(item.last_verify_time);
-        cell.textContent=state;
-        cell.title=ts?new Date(ts*1000).toLocaleString():'暂无验证记录';
+        if(activeProduct){
+            const cell=by('list').rows[i]?.cells[4];
+            if(cell){
+                cell.style.color=state==='在线'?'#09846e':'#687991';
+                const ts=Number(item.last_verify_time);
+                cell.textContent=state;
+                cell.title=ts?new Date(ts*1000).toLocaleString():'暂无验证记录';
+            }
+        }
     });
     const all=!activeProduct && !by('searchInput').value.trim() && !by('filterModule').value;
     const truncated=all && results.length>=1000 && (!overview || overview.total>results.length);
-    const count=truncated ? overview?.online_count : codes.size;
-    by('liveCount').textContent=!synced || !Number.isInteger(count) ? '在线待同步' : '在线 '+count+' 个';
+    const count=Number.isInteger(overview?.online_count)?overview.online_count:(all&&!truncated?codes.size:null);
+    by('liveCount').textContent=!synced || !Number.isInteger(count) ? '待同步' : String(count);
 }
 
 var _lastData = [];var software = ['', '破坏神','QA助手','迷你传奇','DungekonOnline','未分类'];
@@ -117,8 +121,27 @@ function category(remark){
     if(text==='dungekononline') return 'DungekonOnline';
     return '未分类';
 }
+function selectProduct(name){
+    by('searchInput').value='';
+    by('filterModule').value='';
+    if(name){
+        activeProduct=name;
+        if(getPwd()) loadList(); else showProduct(name);
+    }else{
+        activeProduct='';
+        showProduct('');
+        if(getPwd()){loadList();loadOnline()}
+    }
+}
+function updateOverviewMetrics(){
+    const total=Number.isInteger(overview?.total)?overview.total:results.length;
+    const bound=Number.isInteger(overview?.total_bound)?overview.total_bound:results.filter(x=>x.machine_id).length;
+    by('count').textContent=total;
+    by('bound').textContent=bound+' / '+Math.max(0,total-bound);
+}
 function showProduct(name){
     activeProduct=name;
+    if(name)by('searchInput').value='';
     const nav=document.getElementById('products');
     nav.replaceChildren();
     for(const key of software){
@@ -126,23 +149,29 @@ function showProduct(name){
         const rows=key?results.filter(row=>category(row.remark)===key):results;
         button.textContent=key||'总界面';const badge=document.createElement('b');badge.textContent=rows.length;button.append(badge);
         button.setAttribute('aria-pressed',String(key===name));
-        button.onclick=()=>showProduct(key);
+        button.onclick=()=>selectProduct(key);
         nav.appendChild(button);
         if(key===name) _lastData=rows;
     }
     document.getElementById('selAll').checked=false;
     by('heading').textContent=name||'总界面';
-    const n=_lastData.length,b=_lastData.filter(x=>x.machine_id).length;
-    by('count').textContent=n;by('bound').textContent=b;by('free').textContent=n-b;
-    by('expired').textContent=_lastData.filter(x=>x.duration_days<99999&&Number(x.expire_time)>0&&Number(x.expire_time)<=Date.now()/1000).length;
-    renderList(_lastData);
+    const isOverview=!name;
+    by('overviewActions').hidden=!isOverview;
+    by('adminAccess').hidden=!isOverview;
+    by('overviewMetrics').hidden=!isOverview;
+    by('listPanel').hidden=isOverview;
+    by('securityPanel').hidden=!isOverview;
+    by('sectionLabel').textContent=isOverview?'管理概览':'卡密管理';
+    by('log').hidden=!isOverview;
+    if(isOverview) updateOverviewMetrics();
+    renderList(isOverview?[]:_lastData);
     refreshPresence();
 }
 showProduct('');
 
 async function loadList(quiet=false) {
     const ticket=++requestId; var pwd = getPwd();
-    if(!quiet){synced=false;results=[];showProduct(activeProduct)}
+    if(!quiet){synced=false;results=[];showProduct(activeProduct);if(!activeProduct&&by('searchInput').value.trim()===''&&by('filterModule').value==='')by('liveCount').textContent='待同步'}
     if (!pwd) return log('请先输入管理员密码');
     try {
         var search = document.getElementById('searchInput').value.trim();
@@ -155,6 +184,7 @@ async function loadList(quiet=false) {
         const serverTime=Date.parse(r.headers.get('Date'));
         clockOffset=Number.isFinite(serverTime)?serverTime-Date.now():0;
         synced=true;results=d.data;
+        updateOverviewMetrics();
         showProduct(activeProduct);
         document.querySelectorAll('.row-sel').forEach(cb=>cb.checked=selected.has(cb.dataset.code));
         updateSelCount();
@@ -412,8 +442,8 @@ async function loadOnline() {
         var d = await r.json();
         if(ticket!==onlineRequest || pwd!==getPwd())return;
         if(d.status!=='success')throw Error('统计同步失败');
-        overview={total:Number(d.total),online_count:d.online_count};
-        by('totalCount').innerText=d.total;
+        overview={total:Number(d.total),total_bound:Number(d.total_bound),online_count:Number(d.online_count)};
+        updateOverviewMetrics();
         refreshPresence();
 
         var utb = document.getElementById('unauthList');
@@ -442,7 +472,7 @@ async function loadOnline() {
         }
     } catch (e) {
         if(ticket!==onlineRequest)return;
-        overview=null;by('totalCount').innerText='待同步';by('unauthList').replaceChildren();refreshPresence();
+        overview=null;by('liveCount').textContent='待同步';by('unauthList').replaceChildren();updateOverviewMetrics();refreshPresence();
     }
 }
 </script>
