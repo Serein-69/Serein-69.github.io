@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <head>
 <meta charset="UTF-8">
-<title>卡密管理后台</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>卡密授权中控</title>
 <style>
 * { box-sizing: border-box; font-family: -apple-system, sans-serif; }
 body { background: #090d16; color: #e2e8f0; margin: 0; padding: 24px; }
@@ -33,18 +33,19 @@ th { color: #94a3b8; }
 .badge-assistant { background: #065f46; color: #6ee7b7; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 700; }
 .badge-violence { background: #7f1d1d; color: #fca5a5; padding: 2px 8px; border-radius: 3px; font-size: 11px; font-weight: 700; }
 .badge-trial { background: #7c3aed; color: #c4b5fd; padding: 2px 6px; border-radius: 3px; font-size: 10px; font-weight: 700; margin-left: 4px; }
+.wrap{max-width:1250px}.panel{overflow:auto;border-radius:14px;border-color:#25354e}button,input,select{border-radius:7px;margin-right:0}button:focus-visible,input:focus,select:focus{outline:2px solid #38bdf8}td,th{white-space:nowrap}td:nth-child(7){white-space:normal;overflow-wrap:anywhere;min-width:120px}tbody tr:hover{background:#172337}summary{cursor:pointer;color:#9ec5e5;font-size:13px}.stat-value{color:#6ee7b7;font-size:30px}#products button{background:#1e3048;color:#bdd0e6}#products button[aria-pressed=true]{background:#2563eb;color:white}small{color:#94a3b8}@media(max-width:650px){body{padding:12px}.panel{padding:14px}input,select{max-width:100%}}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>Deskrawl 卡密管理后台</h1>
+<h1>卡密授权中控</h1>
 
 <div class="panel">
     <div class="row">
         <input type="password" id="pwd" placeholder="管理员密码" style="width: 220px;">
         <button onclick="savePwd()">保存密码</button>
-        <button onclick="loadList()" class="green">刷新列表</button>
-        <button onclick="loadOnline()" class="green">刷新在线</button>
+        <button onclick="loadList();loadOnline()" class="green">刷新列表</button>
+
         <button onclick="cleanupExpired()" class="orange">清理过期卡密</button>
         <button onclick="exportCSV()" class="purple">导出 CSV</button>
     </div>
@@ -52,32 +53,32 @@ th { color: #94a3b8; }
 </div>
 
 <div class="panel">
-    <h3>实时在线统计</h3>
+    <h3>授权概览</h3>
     <div class="row">
-        <div class="stat-card"><div class="stat-label">总在线</div><div><span id="onlineCount" class="online-num">0</span> <span class="stat-label">人</span></div></div>
-        <div class="stat-card"><div class="stat-label">助手在线</div><div class="stat-value" style="color:#6ee7b7;" id="onlineAssistant">0</div></div>
-        <div class="stat-card"><div class="stat-label">暴力在线</div><div class="stat-value" style="color:#fca5a5;" id="onlineViolence">0</div></div>
-        <div class="stat-card"><div class="stat-label">1小时内活跃</div><div class="stat-value" id="recentCount">0</div></div>
+
+
+
+
         <div class="stat-card"><div class="stat-label">总卡密</div><div class="stat-value" id="totalCount">0</div></div>
-        <div class="stat-card"><div class="stat-label">助手卡 / 暴力卡</div><div class="stat-value"><span style="color:#6ee7b7;" id="totalAssistant">0</span> / <span style="color:#fca5a5;" id="totalViolence">0</span></div></div>
+
     </div>
 
-    <h4>在线客户端</h4>
-    <table>
-        <thead><tr><th>模块</th><th>卡密</th><th>机器码</th><th>备注</th><th>最后在线</th></tr></thead>
-        <tbody id="onlineList"></tbody>
-    </table>
 
-    <h4>未授权尝试（最近 1 小时）</h4>
+
+
+
+
+
+    <details><summary>未授权尝试（最近 1 小时）</summary>
     <table>
         <thead><tr><th>模块</th><th>机器码</th><th>尝试的卡密</th><th>原因</th><th>时间</th></tr></thead>
         <tbody id="unauthList"></tbody>
-    </table>
+    </table></details>
 </div>
 
 <div class="panel">
     <h3>批量生成卡密</h3>
-    <div class="row">
+    <div class="row">        <select id="genProduct" aria-label="软件分类"><option value="">不添加软件标签</option><option>破坏神</option><option>QA助手</option><option>迷你传奇</option><option>DungekonOnline</option></select>
         <label style="color:#94a3b8;font-size:13px;">模块:</label>
         <select id="genModule">
             <option value="assistant" selected>助手版</option>
@@ -98,11 +99,12 @@ th { color: #94a3b8; }
         <input type="number" id="genCount" value="1" min="1" max="100" style="width:80px;" placeholder="数量">
         <input type="text" id="genRemark" placeholder="备注（可选）" style="width:200px;">
         <button onclick="genCodes()" class="green">生成</button>
-    </div>
+    </div><small>选择软件后会在备注前添加分类标签，不影响授权模块。</small>
 </div>
 
 <div class="panel">
-    <h3>卡密列表</h3>
+    <h3>卡密列表</h3>    <nav id="products" class="row" aria-label="按软件筛选"></nav>
+    <small>分类依据备注，仅筛选当前查询返回的最多 1000 条。导出和全选只作用于筛选结果。</small>
     <div class="row">
         <input type="text" id="searchInput" placeholder="搜索卡密/备注/机器码..." style="width:300px;" oninput="loadList()">
         <select id="filterModule" onchange="loadList()">
@@ -110,7 +112,7 @@ th { color: #94a3b8; }
             <option value="assistant">只看助手版</option>
             <option value="violence">只看暴力版</option>
         </select>
-        <button onclick="loadList()" class="gray" style="padding:6px 12px;font-size:12px;">清空搜索</button>
+        <button onclick="document.getElementById('searchInput').value='';loadList()" class="gray" style="padding:6px 12px;font-size:12px;">清空搜索</button>
     </div>
 
     <div class="row" style="margin-top:12px;">
@@ -157,20 +159,48 @@ window.addEventListener('load', function() {
 
 setInterval(function() { if (getPwd()) loadOnline(); }, 30000);
 
-var _lastData = [];
+var _lastData = [];var software = ['', '破坏神','QA助手','迷你传奇','DungekonOnline','未分类'];
+var activeProduct='', results=[], requestId=0;
+function category(remark){
+    const text=String(remark||'').replace(/\s/g,'').toLowerCase();
+    const tag=text.match(/^【([^】]+)】/);
+    if(tag) return software.find(name=>name.toLowerCase()===tag[1])||'未分类';
+    if(/^(破坏神(助手永久|助手|暴力|脱机|后门要换)?|观星)$/.test(text)) return '破坏神';
+    if(/^(qa(助手|卡密|脱机|后面要换的)?|新游戏(暴力|测试|脱机|后面要换的|后续需要更换)?)$/.test(text)) return 'QA助手';
+    if(/^迷你(传奇)?$/.test(text)) return '迷你传奇';
+    if(text==='dungekononline') return 'DungekonOnline';
+    return '未分类';
+}
+function showProduct(name){
+    activeProduct=name;
+    const nav=document.getElementById('products');
+    nav.replaceChildren();
+    for(const key of software){
+        const button=document.createElement('button');
+        const rows=key?results.filter(row=>category(row.remark)===key):results;
+        button.textContent=(key||'全部软件')+' · '+rows.length;
+        button.setAttribute('aria-pressed',String(key===name));
+        button.onclick=()=>showProduct(key);
+        nav.appendChild(button);
+        if(key===name) _lastData=rows;
+    }
+    document.getElementById('selAll').checked=false;
+    renderList(_lastData);
+}
+showProduct('');
 
 async function loadList() {
-    var pwd = getPwd();
+    const ticket=++requestId; results=[]; showProduct(activeProduct); var pwd = getPwd();
     if (!pwd) return log('请先输入管理员密码');
     try {
         var search = document.getElementById('searchInput').value.trim();
         var module = document.getElementById('filterModule').value;
         var url = '/api/master-serein-8899/list?search=' + encodeURIComponent(search) + '&module=' + encodeURIComponent(module);
         var r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + pwd } });
-        var d = await r.json();
+        var d = await r.json(); if(ticket!==requestId)return;
         if (d.status !== 'success') return log('认证失败：' + (d.message || ''));
-        _lastData = d.data;
-        renderList(d.data);
+        results=d.data;
+        showProduct(activeProduct);
         log('已加载 ' + d.data.length + ' 条卡密');
     } catch (e) { log('加载失败：' + e.message); }
 }
@@ -209,13 +239,13 @@ function renderList(arr) {
             '<td>' + days + '</td>' +
             '<td style="font-size:11px;font-family:monospace;">' + hwid + '</td>' +
             '<td style="font-size:11px;">' + exp + '</td>' +
-            '<td>' + (item.remark || '-') + '</td>' +
+            '<td></td>' +
             '<td>' +
                 (item.machine_id ? '<button class="orange" onclick="unbind(\'' + item.code + '\')" style="padding:4px 8px;font-size:11px;">解绑</button>' : '') +
                 '<button class="gray" onclick="toggleBan(\'' + item.code + '\',' + (item.is_banned === 1 ? 0 : 1) + ')" style="padding:4px 8px;font-size:11px;">' + (item.is_banned === 1 ? '解冻' : '冻结') + '</button> ' +
                 '<button class="red" onclick="delCode(\'' + item.code + '\')" style="padding:4px 8px;font-size:11px;">删除</button>' +
             '</td>';
-        tb.appendChild(tr);
+        tr.children[6].textContent=item.remark||"-"; tb.appendChild(tr);
     });
     if (stat) stat.innerText = '总计: ' + arr.length + ' | 已绑定: ' + bound + ' | 未绑定: ' + unbound + ' | 已过期: ' + expired;
     updateSelCount();
@@ -257,7 +287,8 @@ async function genCodes() {
     var module = document.getElementById('genModule').value;
     var duration = document.getElementById('genDuration').value;
     var count = document.getElementById('genCount').value;
-    var remark = document.getElementById('genRemark').value;
+    var remark = document.getElementById('genRemark').value;    const product=document.getElementById('genProduct').value;
+    if(product) remark='【'+product+'】'+remark;
     try {
         var r = await fetch('/api/master-serein-8899/generate', {
             method: 'POST',
@@ -421,30 +452,30 @@ async function loadOnline() {
         var d = await r.json();
         if (d.status !== 'success') return;
 
-        document.getElementById('onlineCount').innerText = d.online_count;
-        document.getElementById('recentCount').innerText = d.recent_count;
-        document.getElementById('totalCount').innerText = d.total;
-        document.getElementById('totalAssistant').innerText = d.total_assistant;
-        document.getElementById('totalViolence').innerText = d.total_violence;
-        document.getElementById('onlineAssistant').innerText = d.online_assistant;
-        document.getElementById('onlineViolence').innerText = d.online_violence;
 
-        var tb = document.getElementById('onlineList');
-        tb.innerHTML = '';
-        if (!d.online_list || d.online_list.length === 0) {
-            tb.innerHTML = '<tr><td colspan="5" style="text-align:center;color:#64748b;">暂无在线客户端</td></tr>';
-        } else {
-            d.online_list.forEach(function(item) {
-                var tr = document.createElement('tr');
-                tr.innerHTML =
-                    '<td>' + moduleBadge(item.module) + '</td>' +
-                    '<td class="code-cell">' + item.code + '</td>' +
-                    '<td style="font-size:11px;font-family:monospace;">' + (item.machine_id || '-') + '</td>' +
-                    '<td>' + (item.remark || '-') + '</td>' +
-                    '<td style="font-size:12px;">' + new Date(Number(item.last_verify_time) * 1000).toLocaleString() + '</td>';
-                tb.appendChild(tr);
-            });
-        }
+
+        document.getElementById('totalCount').innerText = d.total;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
         var utb = document.getElementById('unauthList');
         utb.innerHTML = '';
