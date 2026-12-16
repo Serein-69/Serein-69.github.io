@@ -13,7 +13,7 @@
 <div id="log" role="status">请先输入管理员密码</div>
 <div class="row"><input id="pwd" type="password" placeholder="管理员密码" onkeydown="if(event.key==='Enter'){loadList();loadOnline()}"><button onclick="loadList();loadOnline()">加载数据</button><button onclick="savePwd()">保存密码</button></div>
 <section class="metrics"><article><small>当前结果</small><strong id="count">—</strong></article><article><small>已绑定</small><strong id="bound">—</strong></article><article><small>未绑定</small><strong id="free">—</strong></article><article><small>已过期</small><strong id="expired">—</strong></article></section>
-<section class="panel"><div class="row">
+<section class="panel"><header style="margin-bottom:16px"><h3 style="color:#09846e">● 当前在线 <span id="liveCount">—</span> 张</h3><small>按当前结果中的有效卡密计数 · 近 10 分钟验证成功 · <span id="liveAt">等待同步</span></small></header><div class="row">
         <input type="text" id="searchInput" placeholder="搜索卡密/备注/机器码..." style="width:300px;" oninput="loadList()">
         <select id="filterModule" onchange="loadList()">
             <option value="">全部模块</option>
@@ -32,7 +32,7 @@
         <thead>
             <tr>
                 <th style="width:30px;"><input type="checkbox" id="selAll" onchange="toggleAll(this.checked)"></th>
-                <th>软件</th><th>模块</th><th>卡密</th><th>时长</th><th>机器码</th><th>到期</th><th>备注</th><th>操作</th>
+                <th>软件</th><th>模块</th><th>卡密</th><th>在线状态 / 最近验证</th><th>时长</th><th>机器码</th><th>到期</th><th>备注</th><th>操作</th>
             </tr>
         </thead>
         <tbody id="list"></tbody>
@@ -79,7 +79,28 @@ window.addEventListener('load', function() {
     }
 });
 
-setInterval(function() { if (getPwd()) loadOnline(); }, 30000);
+setInterval(function() { if (getPwd() && !document.hidden) { loadOnline(); loadList(true); } }, 30000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden && getPwd())loadList(true)});
+let clockOffset=0, synced=false;
+function cardState(item,now){
+    if(Number(item.is_banned)===1)return '已冻结';
+    if(!item.machine_id)return '未绑定';
+    if(item.duration_days<99999 && Number(item.expire_time)>0 && Number(item.expire_time)<=now)return '已过期';
+    return Number(item.last_verify_time)>0 && Number(item.last_verify_time)>=now-600?'在线':'离线';
+}
+function refreshPresence(){
+    const now=Math.floor((Date.now()+clockOffset)/1000), codes=new Set();
+    _lastData.forEach((item,i)=>{
+        const cell=by('list').rows[i].cells[4];
+        const state=synced?cardState(item,now):'待同步';
+        if(state==='在线')codes.add(item.code);
+        cell.style.color=state==='在线'?'#09846e':'#687991';
+        const ts=Number(item.last_verify_time);
+        cell.textContent=(state==='在线'?'● ':'○ ')+state+(ts?' · '+new Date(ts*1000).toLocaleTimeString():'');
+        cell.title=ts?new Date(ts*1000).toLocaleString():'暂无验证记录';
+    });
+    by('liveCount').textContent=synced?codes.size:'—';
+}
 
 var _lastData = [];var software = ['', '破坏神','QA助手','迷你传奇','DungekonOnline','未分类'];
 var activeProduct='', results=[], requestId=0;
@@ -113,11 +134,13 @@ function showProduct(name){
     by('count').textContent=n;by('bound').textContent=b;by('free').textContent=n-b;
     by('expired').textContent=_lastData.filter(x=>x.duration_days<99999&&Number(x.expire_time)>0&&Number(x.expire_time)<=Date.now()/1000).length;
     renderList(_lastData);
+    refreshPresence();
 }
 showProduct('');
 
-async function loadList() {
-    const ticket=++requestId; results=[]; showProduct(activeProduct); var pwd = getPwd();
+async function loadList(quiet=false) {
+    const ticket=++requestId; var pwd = getPwd();
+    if(!quiet){synced=false;results=[];showProduct(activeProduct);by('liveAt').textContent='等待同步'}
     if (!pwd) return log('请先输入管理员密码');
     try {
         var search = document.getElementById('searchInput').value.trim();
@@ -125,18 +148,24 @@ async function loadList() {
         var url = '/api/master-serein-8899/list?search=' + encodeURIComponent(search) + '&module=' + encodeURIComponent(module);
         var r = await fetch(url, { headers: { 'Authorization': 'Bearer ' + pwd } });
         var d = await r.json(); if(ticket!==requestId)return;
-        if (d.status !== 'success') return log('认证失败：' + (d.message || ''));
-        results=d.data;
+        if (d.status !== 'success') {results=[];showProduct(activeProduct);throw Error(d.message||'认证失败')}
+        const selected=new Set(quiet?getSelectedCodes():[]);
+        const serverTime=Date.parse(r.headers.get('Date'));
+        clockOffset=Number.isFinite(serverTime)?serverTime-Date.now():0;
+        synced=true;results=d.data;
         showProduct(activeProduct);
-        log('已加载 ' + d.data.length + ' 条卡密');
-    } catch (e) { log('加载失败：' + e.message); }
+        document.querySelectorAll('.row-sel').forEach(cb=>cb.checked=selected.has(cb.dataset.code));
+        updateSelCount();
+        by('liveAt').textContent=new Date().toLocaleTimeString()+' 已同步';
+        if(!quiet)log('已加载 ' + d.data.length + ' 条卡密');
+    } catch (e) { if(ticket!==requestId)return; synced=false;by('liveAt').textContent='同步失败';refreshPresence();if(!quiet)log('加载失败：' + e.message); }
 }
 
 function renderList(arr) {
     var tb = document.getElementById('list');
     var stat = document.getElementById('stat');
     if (!arr || arr.length === 0) {
-        tb.innerHTML = '<tr><td colspan="9" style="text-align:center;color:#64748b;">暂无卡密</td></tr>';
+        tb.innerHTML = '<tr><td colspan="10" style="text-align:center;color:#64748b;">暂无卡密</td></tr>';
         if (stat) stat.innerText = '总计: 0';
         updateSelCount();
         return;
@@ -172,7 +201,7 @@ function renderList(arr) {
                 '<button class="gray" onclick="toggleBan(\'' + item.code + '\',' + (item.is_banned === 1 ? 0 : 1) + ')" style="padding:4px 8px;font-size:11px;">' + (item.is_banned === 1 ? '解冻' : '冻结') + '</button> ' +
                 '<button class="red" onclick="delCode(\'' + item.code + '\')" style="padding:4px 8px;font-size:11px;">删除</button>' +
             '</td>';
-        tr.children[6].textContent=item.remark||"-"; const cell=tr.insertCell(1);cell.textContent=category(item.remark);tb.appendChild(tr);
+        tr.children[6].textContent=item.remark||"-"; const cell=tr.insertCell(1);cell.textContent=category(item.remark);tr.insertCell(4);tb.appendChild(tr);
     });
     if (stat) stat.innerText = '总计: ' + arr.length + ' | 已绑定: ' + bound + ' | 未绑定: ' + unbound + ' | 已过期: ' + expired;
     updateSelCount();
